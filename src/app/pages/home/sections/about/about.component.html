@@ -1,0 +1,59 @@
+<section id="about" class="relative py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-10">
+    <div class="grid items-center gap-14 lg:grid-cols-2 lg:gap-20">
+      <div appReveal class="relative mx-auto w-full max-w-sm lg:mx-0">
+        <div
+          class="relative flex aspect-[4/5] items-center justify-center overflow-hidden rounded-card border border-gold/15 bg-gradient-to-br from-ink-elevated via-bronze-deep/40 to-ink shadow-deep"
+        >
+          <img
+            src="images/profile.png"
+            alt="محمد العتيقي"
+            class="h-full w-full object-cover"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-ink via-transparent to-transparent"></div>
+        </div>
+
+        <div class="glass absolute -bottom-6 -end-6 flex items-center gap-3 rounded-card px-5 py-4">
+          <div class="flex h-11 w-11 items-center justify-center rounded-full bg-gold/10 text-gold-light">
+            <app-icon name="sparkles" class="h-5 w-5" />
+          </div>
+          <div>
+            <div class="text-sm font-bold text-sand">حلول رقمية مخصصة</div>
+            <div class="text-xs text-sand-dim">لكل نوع من المشاريع</div>
+          </div>
+        </div>
+      </div>
+
+      <div appReveal [delay]="150">
+        <app-section-heading
+          eyebrow="عني"
+          title="ليست سيرة ذاتية، بل شريك يفهم مشروعك"
+          align="start"
+        />
+
+        <div class="mt-6 space-y-5 text-base leading-relaxed text-sand-dim md:text-lg">
+          <p>
+            أنا محمد العتيقي، مهندس برمجيات أعمل على تحويل المشاكل التي يواجهها أصحاب المشاريع
+            إلى حلول رقمية عملية وواضحة. لا أبدأ بالكود، بل بفهم طبيعة عملك وما يحتاجه عميلك
+            ليشعر بالثقة من اللحظة الأولى.
+          </p>
+          <p>
+            على مدار خبرتي عملت على أنظمة تعليمية، منصات تدريب، أنظمة CRM، منيوهات رقمية،
+            ومتاجر إلكترونية — لمشاريع تتراوح بين مقاهي صغيرة ومؤسسات تعليمية كبيرة، وكل مشروع
+            صُمم خصيصًا لخدمة هدف تجاري واضح.
+          </p>
+        </div>
+
+        <div class="mt-8 grid grid-cols-2 gap-3">
+          @for (item of highlights; track item) {
+            <div class="flex items-center gap-2.5 rounded-2xl border border-gold/10 bg-ink-elevated/40 px-4 py-3">
+              <app-icon name="check" class="h-4 w-4 shrink-0 text-gold" />
+              <span class="text-sm text-sand-dim">{{ item }}</span>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

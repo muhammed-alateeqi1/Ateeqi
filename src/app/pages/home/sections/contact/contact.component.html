@@ -1,0 +1,51 @@
+<section id="contact" class="relative py-24 lg:py-32">
+  <div class="mx-auto max-w-4xl px-5 lg:px-10">
+    <div
+      appReveal
+      class="bg-noise relative overflow-hidden rounded-card border border-gold/15 p-10 text-center shadow-deep md:p-16"
+    >
+      <div class="pointer-events-none absolute -end-16 -top-16 h-64 w-64 rounded-full bg-gold/15 blur-[100px]"></div>
+
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light"
+      >
+        لنبدأ مشروعك
+      </span>
+
+      <h2 class="mt-6 text-3xl font-extrabold leading-tight text-sand md:text-4xl lg:text-5xl">
+        جاهز تحوّل فكرتك إلى نظام رقمي؟
+      </h2>
+      <p class="mx-auto mt-4 max-w-lg text-base leading-relaxed text-sand-dim md:text-lg">
+        تواصل معي مباشرة عبر تيليجرام، وخلال دقائق نبدأ في فهم تفاصيل مشروعك.
+      </p>
+
+      <a
+        [href]="'https://t.me/' + site.telegramUsername"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="group mt-9 inline-flex items-center justify-center gap-3 rounded-full bg-gradient-to-l from-gold-light via-gold to-bronze px-9 py-4 text-base font-bold text-ink shadow-glow transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_25px_70px_-15px_rgba(214,175,86,0.45)]"
+      >
+        <app-icon name="telegram" class="h-5 w-5" />
+        <span>ابدأ مشروعك</span>
+      </a>
+
+      <p class="mt-5 text-sm text-muted" dir="ltr">
+        <span class="font-latin font-semibold text-sand-dim">‎&#64;{{ site.telegramUsername }}</span>
+      </p>
+
+      <div class="mt-7 flex items-center justify-center gap-3 border-t border-gold/10 pt-7">
+        @for (link of socialLinks(); track link.label) {
+          <a
+            [href]="link.href"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="flex h-11 w-11 items-center justify-center rounded-full border border-gold/15 text-sand-dim transition-all duration-300 hover:-translate-y-1 hover:border-gold/40 hover:text-gold-light"
+            [attr.aria-label]="link.label"
+          >
+            <app-icon [name]="link.icon" class="h-5 w-5" />
+          </a>
+        }
+      </div>
+    </div>
+  </div>
+</section>

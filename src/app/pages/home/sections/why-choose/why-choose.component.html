@@ -1,0 +1,25 @@
+<section class="relative py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-10">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="لماذا أنا"
+        title="لماذا يختارني أصحاب المشاريع"
+        description="ليست مجرد كلمات — هذه المبادئ التي أعمل بها في كل مشروع أنفّذه."
+      />
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      @for (item of items(); track item.title; let i = $index) {
+        <div appReveal [delay]="i * 80">
+          <app-glass-card>
+            <div class="flex h-12 w-12 items-center justify-center rounded-2xl bg-gold/10 text-gold-light">
+              <app-icon [name]="item.icon" class="h-6 w-6" />
+            </div>
+            <h3 class="mt-5 text-lg font-bold text-sand">{{ item.title }}</h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-sand-dim">{{ item.description }}</p>
+          </app-glass-card>
+        </div>
+      }
+    </div>
+  </div>
+</section>

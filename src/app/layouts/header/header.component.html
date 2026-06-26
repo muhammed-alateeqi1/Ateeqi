@@ -1,0 +1,67 @@
+<header
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-500"
+  [class.glass]="isScrolled() || isMenuOpen()"
+  [class.py-3]="isScrolled()"
+  [class.py-5]="!isScrolled()"
+>
+  <div class="mx-auto flex max-w-7xl items-center justify-between px-5 lg:px-10">
+    <a [routerLink]="['/']" class="flex items-center gap-2.5" (click)="closeMenu()">
+      <span class="text-gradient-gold text-xl font-extrabold">{{ site.name }}</span>
+      <span class="hidden h-1.5 w-1.5 rounded-full bg-gold sm:inline-block"></span>
+      <span class="hidden text-xs font-medium text-sand-dim sm:inline-block">{{ site.role }}</span>
+    </a>
+
+    <nav class="hidden items-center gap-8 lg:flex">
+      @for (item of navItems; track item.fragment) {
+        <a
+          [routerLink]="['/']"
+          [fragment]="item.fragment"
+          class="text-sm font-medium text-sand-dim transition-colors duration-300 hover:text-gold-light"
+        >
+          {{ item.label }}
+        </a>
+      }
+    </nav>
+
+    <div class="hidden lg:block">
+      <app-button label="ابدأ مشروعك" variant="primary" routerLink="/" fragment="contact" />
+    </div>
+
+    <button
+      type="button"
+      class="flex h-10 w-10 flex-col items-center justify-center gap-1.5 lg:hidden"
+      (click)="toggleMenu()"
+      aria-label="فتح القائمة"
+    >
+      <span
+        class="block h-0.5 w-6 rounded-full bg-sand transition-all duration-300"
+        [class.rotate-45]="isMenuOpen()"
+        [class.translate-y-2]="isMenuOpen()"
+      ></span>
+      <span class="block h-0.5 w-6 rounded-full bg-sand transition-all duration-300" [class.opacity-0]="isMenuOpen()"></span>
+      <span
+        class="block h-0.5 w-6 rounded-full bg-sand transition-all duration-300"
+        [class.-rotate-45]="isMenuOpen()"
+        [class.-translate-y-2]="isMenuOpen()"
+      ></span>
+    </button>
+  </div>
+
+  @if (isMenuOpen()) {
+    <nav class="glass mx-5 mt-3 flex flex-col gap-1 rounded-card p-4 lg:hidden">
+      @for (item of navItems; track item.fragment) {
+        <a
+          [routerLink]="['/']"
+          [fragment]="item.fragment"
+          (click)="closeMenu()"
+          class="rounded-2xl px-4 py-3 text-sm font-medium text-sand-dim transition-colors duration-300 hover:bg-gold/5 hover:text-gold-light"
+        >
+          {{ item.label }}
+        </a>
+      }
+      <div class="mt-2 px-1">
+        <app-button label="ابدأ مشروعك" variant="primary" routerLink="/" fragment="contact" />
+      </div>
+    </nav>
+  }
+</header>

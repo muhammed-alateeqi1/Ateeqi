@@ -1,0 +1,48 @@
+<section id="hero" class="relative flex min-h-screen items-center overflow-hidden pt-28">
+  <div class="pointer-events-none absolute inset-0">
+    <div
+      class="absolute -end-20 -top-20 h-[28rem] w-[28rem] rounded-full bg-gold/20 opacity-60 blur-[120px] [animation-duration:9s]"
+    ></div>
+    <div
+      class="absolute -start-32 top-1/2 h-[24rem] w-[24rem] rounded-full bg-bronze/30 opacity-50 blur-[110px] [animation-duration:11s]"
+    ></div>
+    <div
+      class="absolute bottom-0 start-1/3 h-[20rem] w-[20rem] rounded-full bg-gold-light/10 opacity-40 blur-[100px]"
+    ></div>
+  </div>
+
+  <div class="relative mx-auto w-full max-w-7xl px-5 lg:px-10">
+    <div appReveal #r="appReveal" class="mx-auto max-w-3xl text-center">
+      <span
+        class="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light"
+      >
+        مطوّر حلول رقمية لأصحاب المشاريع
+      </span>
+
+      <h1 class="mt-7 text-4xl font-extrabold leading-[1.25] text-sand sm:text-5xl lg:text-6xl">
+        أحوّل
+        <span class="text-gradient-gold">الأفكار</span>
+        إلى أنظمة رقمية تساعد المشاريع على النمو
+      </h1>
+
+      <p class="mx-auto mt-6 max-w-xl text-base leading-relaxed text-sand-dim md:text-lg">
+        أبني مواقع، أنظمة إدارة، منيوهات رقمية، أنظمة CRM، ومنصات داخلية مصمّمة خصيصًا لتخدم
+        مشروعك وتمنحك تجربة رقمية تستحقها أمام عملائك.
+      </p>
+
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <app-button label="شاهد أعمالي" variant="primary" icon="arrow" routerLink="/" fragment="projects" />
+        <app-button label="تواصل معي" variant="secondary" routerLink="/" fragment="contact" />
+      </div>
+    </div>
+
+    <div appReveal [delay]="200" class="mx-auto mt-16 grid max-w-2xl grid-cols-3 gap-4 sm:gap-8">
+      @for (stat of stats; track stat.label) {
+        <div class="glass rounded-card px-3 py-5 text-center">
+          <div class="text-gradient-gold text-2xl font-extrabold sm:text-3xl">{{ stat.value }}</div>
+          <div class="mt-1.5 text-xs text-sand-dim sm:text-sm">{{ stat.label }}</div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

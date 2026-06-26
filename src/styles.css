@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+@theme {
+  --font-arabic: "Cairo", "Tajawal", sans-serif;
+  --font-latin: "Manrope", sans-serif;
+
+  --color-ink: #0b0907;
+  --color-ink-soft: #15110c;
+  --color-ink-elevated: #1c1611;
+  --color-bronze: #8a5a32;
+  --color-bronze-deep: #5c3d22;
+  --color-gold: #d6af56;
+  --color-gold-light: #f1d488;
+  --color-gold-dim: #8a743f;
+  --color-sand: #f3ead9;
+  --color-sand-dim: #cfc3ad;
+  --color-muted: #948674;
+
+  --radius-card: 24px;
+
+  --shadow-glow: 0 20px 60px -20px rgba(214, 175, 86, 0.25);
+  --shadow-deep: 0 30px 80px -30px rgba(0, 0, 0, 0.6);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-arabic);
+  background-color: var(--color-ink);
+  color: var(--color-sand);
+  overflow-x: hidden;
+}
+
+[dir="ltr"] body,
+.font-latin {
+  font-family: var(--font-latin);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-bronze) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-bronze);
+  border-radius: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@utility glass {
+  background: color-mix(in srgb, var(--color-ink-elevated) 60%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid color-mix(in srgb, var(--color-gold) 12%, transparent);
+}
+
+@utility text-gradient-gold {
+  background: linear-gradient(95deg, var(--color-gold-light), var(--color-gold) 45%, var(--color-bronze) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.98);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+
+.reveal-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility bg-noise {
+  background-image: radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-gold) 6%, transparent), transparent 60%),
+    radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--color-bronze) 10%, transparent), transparent 55%),
+    radial-gradient(circle at 50% 100%, color-mix(in srgb, var(--color-gold) 5%, transparent), transparent 60%);
+}

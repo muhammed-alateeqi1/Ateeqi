@@ -1,0 +1,29 @@
+<section id="skills" class="relative py-24 lg:py-32">
+  <div class="mx-auto max-w-7xl px-5 lg:px-10">
+    <div appReveal>
+      <app-section-heading
+        eyebrow="المهارات"
+        title="أدوات وتقنيات أعمل بها"
+        description="مجموعة متكاملة من التقنيات تغطي الواجهة، الخلفية، التصميم، والإبداع البصري."
+      />
+    </div>
+
+    <div class="mt-14 grid gap-6 sm:grid-cols-2">
+      @for (group of groups(); track group.title; let i = $index) {
+        <div appReveal [delay]="i * 80" class="glass rounded-card p-7">
+          <h3 class="text-sm font-bold tracking-wide text-gold-light">{{ group.title }}</h3>
+          <div class="mt-5 flex flex-wrap gap-2.5">
+            @for (skill of group.items; track skill) {
+              <span
+                dir="ltr"
+                class="font-latin rounded-full border border-gold/15 bg-ink-elevated/60 px-4 py-2 text-sm font-medium text-sand-dim transition-colors duration-300 hover:border-gold/35 hover:text-sand"
+              >
+                {{ skill }}
+              </span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</section>

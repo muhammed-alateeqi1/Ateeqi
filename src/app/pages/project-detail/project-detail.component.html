@@ -1,0 +1,104 @@
+@if (project(); as project) {
+  <article class="pb-24 pt-32 lg:pb-32">
+    <div class="mx-auto max-w-5xl px-5 lg:px-10">
+      <a
+        [routerLink]="['/']"
+        fragment="projects"
+        class="inline-flex items-center gap-2 text-sm font-medium text-sand-dim transition-colors duration-300 hover:text-gold-light"
+      >
+        <app-icon name="arrow" class="h-4 w-4 rotate-180 rtl:rotate-0" />
+        <span>كل المشاريع</span>
+      </a>
+
+      <div appReveal class="mt-7">
+        <span
+          class="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-gold/5 px-4 py-1.5 text-xs font-semibold tracking-wide text-gold-light"
+        >
+          {{ project.category }}
+        </span>
+        <h1 class="mt-5 text-3xl font-extrabold leading-tight text-sand md:text-4xl lg:text-5xl">
+          {{ project.title }}
+        </h1>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-sand-dim md:text-lg">
+          {{ project.tagline }}
+        </p>
+
+        <div class="mt-6 flex flex-wrap gap-2">
+          @for (tech of project.technologies; track tech) {
+            <app-badge>{{ tech }}</app-badge>
+          }
+        </div>
+      </div>
+
+      <div
+        appReveal
+        [delay]="120"
+        class="relative mt-10 flex h-64 items-center justify-center overflow-hidden rounded-card border border-gold/15 shadow-deep md:h-80"
+        [style.background]="'linear-gradient(135deg,' + project.coverFrom + ',' + project.coverTo + ')'"
+      >
+        <app-icon [name]="project.icon" class="h-24 w-24 text-gold-light/60" />
+      </div>
+
+      <div class="mt-14 grid gap-6 md:grid-cols-3">
+        <div appReveal class="glass rounded-card p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold/10 text-gold-light">
+            <app-icon name="target" class="h-5 w-5" />
+          </div>
+          <h2 class="mt-5 text-lg font-bold text-sand">المشكلة</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-sand-dim">{{ project.problem }}</p>
+        </div>
+
+        <div appReveal [delay]="100" class="glass rounded-card p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold/10 text-gold-light">
+            <app-icon name="code" class="h-5 w-5" />
+          </div>
+          <h2 class="mt-5 text-lg font-bold text-sand">الحل</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-sand-dim">{{ project.solution }}</p>
+        </div>
+
+        <div appReveal [delay]="200" class="glass rounded-card p-7">
+          <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-gold/10 text-gold-light">
+            <app-icon name="rocket" class="h-5 w-5" />
+          </div>
+          <h2 class="mt-5 text-lg font-bold text-sand">النتيجة</h2>
+          <p class="mt-2.5 text-sm leading-relaxed text-sand-dim">{{ project.result }}</p>
+        </div>
+      </div>
+
+      <div appReveal class="glass mt-16 flex flex-col items-center gap-5 rounded-card p-10 text-center">
+        <h2 class="text-2xl font-extrabold text-sand">هل لديك مشروع مشابه؟</h2>
+        <p class="max-w-md text-sm text-sand-dim">
+          لنحوّل فكرتك إلى نظام رقمي يخدم عملاءك بنفس الجودة.
+        </p>
+        <app-button label="ابدأ مشروعك" variant="primary" routerLink="/" fragment="contact" />
+      </div>
+
+      @if (otherProjects().length) {
+        <div class="mt-16">
+          <h3 class="text-lg font-bold text-sand">مشاريع أخرى قد تهمك</h3>
+          <div class="mt-6 grid gap-5 sm:grid-cols-3">
+            @for (other of otherProjects(); track other.slug) {
+              <a
+                [routerLink]="['/project', other.slug]"
+                class="glass group rounded-card p-5 transition-all duration-300 hover:-translate-y-1 hover:border-gold/30"
+              >
+                <div
+                  class="flex h-24 items-center justify-center rounded-2xl"
+                  [style.background]="'linear-gradient(135deg,' + other.coverFrom + ',' + other.coverTo + ')'"
+                >
+                  <app-icon [name]="other.icon" class="h-8 w-8 text-gold-light/70" />
+                </div>
+                <h4 class="mt-4 text-sm font-bold text-sand group-hover:text-gold-light">{{ other.title }}</h4>
+              </a>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </article>
+} @else {
+  <div class="flex min-h-screen flex-col items-center justify-center gap-5 px-5 text-center">
+    <h1 class="text-2xl font-bold text-sand">لم يتم العثور على هذا المشروع</h1>
+    <app-button label="العودة للأعمال" variant="primary" routerLink="/" fragment="projects" />
+  </div>
+}
